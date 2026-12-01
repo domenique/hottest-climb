@@ -20,6 +20,6 @@ onMounted(async () => {
       <p class="mt-[calc(0.5*var(--u))] text-[calc(1.8*var(--u))] font-medium opacity-80">{{ displayUrl }}</p>
     </div>
     <!-- eslint-disable-next-line vue/no-v-html -- SVG generated locally by qrcode -->
-    <div class="aspect-square h-[calc(17*var(--u))] rounded-2xl bg-white p-[calc(0.8*var(--u))] [&>svg]:h-full [&>svg]:w-full" v-html="svg" />
+    <div class="size-[calc(17*var(--u))] shrink-0 rounded-2xl bg-white p-[calc(0.8*var(--u))] [&>svg]:h-full [&>svg]:w-full" v-html="svg" />
   </div>
 </template>

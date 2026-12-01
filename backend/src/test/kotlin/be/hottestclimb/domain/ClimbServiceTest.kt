@@ -156,6 +156,15 @@ class ClimbServiceTest {
         board.raisedEuros shouldBe 120
         board.pendingEuros shouldBe 25
     }
+
+    @Test
+    fun `wallstreet adds 1 euro for every paid entry`() {
+        every { entries.totals() } returns emptyList()
+        every { entries.count(paid = true) } returns 24
+        every { entries.count(paid = false) } returns 5
+
+        service.leaderboard().sponsorEuros shouldBe 24
+    }
 }
 
 private object ClimberMother {

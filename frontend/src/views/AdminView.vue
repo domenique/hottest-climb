@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { adminApi, AdminError, isLoggedIn, login, logout, type AdminEntry, type ClimberSummary } from '../adminApi'
 
 const EUROS_PER_ENTRY = 5
+const SPONSOR_EUROS_PER_ENTRY = 1
 
 type Tab = 'entries' | 'climbers'
 
@@ -138,7 +139,7 @@ const input = 'rounded-lg border border-night-700 bg-night-900 px-3 py-1.5 outli
       </form>
 
       <template v-else>
-        <section class="mt-6 grid grid-cols-3 gap-3 text-center">
+        <section class="mt-6 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
           <div class="rounded-xl bg-night-800 p-4">
             <p class="text-2xl font-black tabular-nums">{{ entries.length }}</p>
             <p class="text-xs text-accent-50/60 uppercase">ingaves</p>
@@ -150,6 +151,10 @@ const input = 'rounded-lg border border-night-700 bg-night-900 px-3 py-1.5 outli
           <div class="rounded-xl bg-night-800 p-4">
             <p class="text-2xl font-black tabular-nums text-amber-300">{{ euros(unpaidCount * EUROS_PER_ENTRY) }}</p>
             <p class="text-xs text-accent-50/60 uppercase">nog te innen</p>
+          </div>
+          <div class="rounded-xl bg-night-800 p-4">
+            <p class="text-2xl font-black tabular-nums text-accent-400">{{ euros((entries.length - unpaidCount) * SPONSOR_EUROS_PER_ENTRY) }}</p>
+            <p class="text-xs text-accent-50/60 uppercase">te betalen door Wallstreet</p>
           </div>
         </section>
 

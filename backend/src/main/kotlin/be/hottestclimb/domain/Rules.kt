@@ -4,6 +4,7 @@ object Rules {
     val METERS_PER_ENTRY = 1..500
     val NAME_LENGTH = 2..30
     const val EUROS_PER_ENTRY = 5
+    const val SPONSOR_EUROS_PER_ENTRY = 1
     private val PIN_FORMAT = Regex("\\d{4,6}")
 
     fun requireValidMeters(meters: Int) {

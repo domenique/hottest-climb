@@ -10,6 +10,7 @@ export interface Leaderboard {
   climberCount: number
   raisedEuros: number
   pendingEuros: number
+  sponsorEuros: number
 }
 
 export class ApiError extends Error {

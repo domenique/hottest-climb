@@ -35,12 +35,14 @@ class ClimbService(
         val rows = totals.groupBy { it.meters }.map { (meters, tied) ->
             LeaderboardRow(climbersAhead + 1, tied.map { it.name }, meters).also { climbersAhead += tied.size }
         }
+        val paidCount = entries.count(paid = true)
         return Leaderboard(
             rows = rows,
             grandTotal = totals.sumOf { it.meters },
             climberCount = totals.size,
-            raisedEuros = entries.count(paid = true) * Rules.EUROS_PER_ENTRY,
+            raisedEuros = paidCount * Rules.EUROS_PER_ENTRY,
             pendingEuros = entries.count(paid = false) * Rules.EUROS_PER_ENTRY,
+            sponsorEuros = paidCount * Rules.SPONSOR_EUROS_PER_ENTRY,
         )
     }
 

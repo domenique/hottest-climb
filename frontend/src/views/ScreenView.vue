@@ -49,26 +49,31 @@ const rest = computed(() => board.value?.rows.slice(PINNED) ?? [])
     </header>
 
     <section
-      class="flex items-center justify-between gap-[calc(4*var(--u))] rounded-3xl bg-gradient-to-r from-accent-600 to-accent-400 px-[calc(4*var(--u))] py-[calc(3*var(--u))] text-night-900"
+      class="flex items-center justify-between gap-[calc(3*var(--u))] rounded-3xl bg-gradient-to-r from-accent-600 to-accent-400 px-[calc(4*var(--u))] py-[calc(3*var(--u))] text-night-900"
     >
       <div>
-        <p class="text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Samen geklommen</p>
-        <p class="text-[calc(10*var(--u))] leading-none font-black tabular-nums">
+        <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Samen geklommen</p>
+        <p class="whitespace-nowrap text-[calc(10*var(--u))] leading-none font-black tabular-nums">
           {{ fmt(board?.grandTotal ?? 0) }}<span class="text-[calc(5*var(--u))]"> m</span>
         </p>
         <p class="mt-[calc(1*var(--u))] text-[calc(2.4*var(--u))] font-semibold">
           {{ board?.climberCount ?? 0 }} klimmers · {{ k2s }}× de K2
         </p>
       </div>
-      <div class="border-l-2 border-night-900/25 pl-[calc(4*var(--u))]">
-        <p class="text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Opgehaald</p>
-        <p class="text-[calc(10*var(--u))] leading-none font-black tabular-nums">{{ euros(board?.raisedEuros ?? 0) }}</p>
+      <div class="border-l-2 border-night-900/25 pl-[calc(3*var(--u))]">
+        <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Opgehaald</p>
+        <p class="whitespace-nowrap text-[calc(10*var(--u))] leading-none font-black tabular-nums">{{ euros(board?.raisedEuros ?? 0) }}</p>
         <p class="mt-[calc(1*var(--u))] text-[calc(2.4*var(--u))] font-semibold">
           <template v-if="board?.pendingEuros">+ {{ euros(board.pendingEuros) }} nog te betalen aan de bar</template>
           <template v-else>€ 5 per beklimming</template>
         </p>
       </div>
-      <JoinQr />
+      <div class="border-l-2 border-night-900/25 pl-[calc(3*var(--u))]">
+        <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Wallstreet</p>
+        <p class="whitespace-nowrap text-[calc(10*var(--u))] leading-none font-black tabular-nums">{{ euros(board?.sponsorEuros ?? 0) }}</p>
+        <p class="mt-[calc(1*var(--u))] text-[calc(2.4*var(--u))] font-semibold whitespace-nowrap">€ 1 per deelname</p>
+      </div>
+      <JoinQr class="shrink-0" />
     </section>
 
     <p v-if="board && board.rows.length === 0" class="m-auto text-[calc(4*var(--u))] text-accent-50/60">

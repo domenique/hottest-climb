@@ -37,6 +37,7 @@ data class Leaderboard(
     val climberCount: Int,
     val raisedEuros: Int,
     val pendingEuros: Int,
+    val sponsorEuros: Int,
 )
 
 sealed class ClimbError(message: String) : RuntimeException(message)

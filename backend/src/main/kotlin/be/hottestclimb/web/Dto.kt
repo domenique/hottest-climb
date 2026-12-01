@@ -25,6 +25,7 @@ data class LeaderboardResponse(
     val climberCount: Int,
     val raisedEuros: Int,
     val pendingEuros: Int,
+    val sponsorEuros: Int,
 )
 
 @Serializable
@@ -36,4 +37,5 @@ fun Leaderboard.toResponse() = LeaderboardResponse(
     climberCount = climberCount,
     raisedEuros = raisedEuros,
     pendingEuros = pendingEuros,
+    sponsorEuros = sponsorEuros,
 )

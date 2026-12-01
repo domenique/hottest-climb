@@ -66,12 +66,13 @@ class ApiTest {
                 climberCount = 2,
                 raisedEuros = 20,
                 pendingEuros = 5,
+                sponsorEuros = 5,
             )
 
         val response = client.get("/api/leaderboard")
 
         response.body<LeaderboardResponse>() shouldBe
-            LeaderboardResponse(listOf(LeaderboardRowResponse(1, listOf("Bea", "Jef"), 130)), 260, 2, 20, 5)
+            LeaderboardResponse(listOf(LeaderboardRowResponse(1, listOf("Bea", "Jef"), 130)), 260, 2, 20, 5, 5)
     }
 
     @Test
