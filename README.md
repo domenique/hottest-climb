@@ -14,13 +14,14 @@ docker compose up -d            # Postgres on :5432 (podman compose works too)
 cd frontend && npm install && npm run dev   # Vite on :5173, proxies /api to :8080
 ```
 
+`./gradlew runApp` runs the whole app as it ships (frontend bundled in, everything on :8080), without Vite.
 `./gradlew build` builds and tests frontend and backend. Tests (`./gradlew :backend:test`) need a container runtime:
 the repository tests run against Postgres via Testcontainers. `run` and `test` don't build the frontend.
 
 ## Production build
 
 ```sh
-./gradlew :backend:buildFatJar  # runs npm ci + npm run build, bundles frontend/dist
+./gradlew dist                  # runs npm ci + npm run build, bundles frontend/dist
 java -jar backend/build/libs/hottest-climb-all.jar
 ```
 
