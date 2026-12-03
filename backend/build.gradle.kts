@@ -15,6 +15,12 @@ application {
     mainClass = "io.ktor.server.netty.EngineMain"
 }
 
+ktor {
+    fatJar {
+        archiveFileName = "hottest-climb-all.jar"
+    }
+}
+
 dependencies {
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.netty)
@@ -48,10 +54,17 @@ tasks.test {
     useJUnitPlatform()
 }
 
-// Bundle the built Vue app into the jar so one artifact serves both.
-val frontendDist = rootDir.resolve("../frontend/dist")
-tasks.processResources {
-    if (frontendDist.exists()) {
-        from(frontendDist) { into("static") }
+// Only the fat jar carries the Vue app; `run` and `test` don't need npm (develop the frontend through Vite).
+val frontendDist = configurations.dependencyScope("frontendDist")
+val frontendDistFiles = configurations.resolvable("frontendDistFiles") {
+    extendsFrom(frontendDist.get())
+    attributes {
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named("frontend-dist"))
     }
+}
+dependencies {
+    frontendDist(project(":frontend"))
+}
+tasks.shadowJar {
+    from(frontendDistFiles) { into("static") }
 }

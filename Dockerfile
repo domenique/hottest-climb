@@ -8,14 +8,17 @@ RUN npm run build
 
 # 2. Backend: fat jar with the frontend bundled in as static resources
 FROM eclipse-temurin:25-jdk AS backend
-WORKDIR /app/backend
-COPY backend/gradlew backend/settings.gradle.kts backend/build.gradle.kts ./
-COPY backend/gradle ./gradle
+WORKDIR /app
+COPY gradlew settings.gradle.kts ./
+COPY gradle ./gradle
+COPY backend/build.gradle.kts ./backend/
+COPY frontend/build.gradle.kts ./frontend/
 # Resolve dependencies in their own layer so code changes don't re-download them.
-RUN ./gradlew dependencies --no-daemon -q > /dev/null
-COPY backend/src ./src
-COPY --from=frontend /app/frontend/dist /app/frontend/dist
-RUN ./gradlew buildFatJar --no-daemon -q
+RUN ./gradlew :backend:dependencies --no-daemon -q > /dev/null
+COPY backend/src ./backend/src
+COPY --from=frontend /app/frontend/dist ./frontend/dist
+# The frontend stage already built dist; skip npm so this image needs no Node.
+RUN ./gradlew :backend:buildFatJar -x :frontend:npmBuild --no-daemon -q
 
 # 3. Runtime
 FROM eclipse-temurin:25-jre

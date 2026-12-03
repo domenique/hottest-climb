@@ -10,21 +10,21 @@ Climbers log the meters they climb during De Warmste Week; a leaderboard runs on
 
 ```sh
 docker compose up -d            # Postgres on :5432 (podman compose works too)
-cd backend && ./gradlew run     # API on :8080, Flyway migrates on startup
+./gradlew :backend:run          # API on :8080, Flyway migrates on startup
 cd frontend && npm install && npm run dev   # Vite on :5173, proxies /api to :8080
 ```
 
-Tests (`cd backend && ./gradlew test`) need a container runtime: the repository tests run against Postgres via Testcontainers.
+`./gradlew build` builds and tests frontend and backend. Tests (`./gradlew :backend:test`) need a container runtime:
+the repository tests run against Postgres via Testcontainers. `run` and `test` don't build the frontend.
 
 ## Production build
 
 ```sh
-cd frontend && npm run build    # writes frontend/dist
-cd backend && ./gradlew buildFatJar
+./gradlew :backend:buildFatJar  # runs npm ci + npm run build, bundles frontend/dist
 java -jar backend/build/libs/hottest-climb-all.jar
 ```
 
-The backend bundles `frontend/dist` into the jar and serves it, so it is one artifact.
+Only the fat jar carries the frontend, so it is one artifact that serves both.
 Configure with `PORT`, `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`.
 
 ### Container
