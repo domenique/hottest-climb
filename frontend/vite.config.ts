@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   build: {
-    cssTarget: 'chrome80',
+    cssTarget: 'chrome88',
   },
   server: {
     proxy: {

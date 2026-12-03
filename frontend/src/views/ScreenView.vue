@@ -54,7 +54,7 @@ const rest = computed(() => board.value?.rows.slice(PINNED) ?? [])
     </header>
 
     <section
-      class="flex items-center justify-between gap-[calc(3*var(--u))] rounded-3xl bg-gradient-to-r from-accent-600 to-accent-400 px-[calc(4*var(--u))] py-[calc(3*var(--u))] text-night-900"
+      class="flex items-center justify-between gap-[calc(3*var(--u))] rounded-3xl bg-linear-to-r from-accent-600 to-accent-400 px-[calc(4*var(--u))] py-[calc(3*var(--u))] text-night-900"
     >
       <div>
         <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Samen geklommen</p>

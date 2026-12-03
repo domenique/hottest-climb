@@ -4,7 +4,7 @@ export default {
   plugins: {
     '@tailwindcss/postcss': {},
     'postcss-preset-env': {
-      browsers: 'chrome >= 80',
+      browsers: 'chrome >= 88',
     },
   },
 }
