@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { api, type Leaderboard } from '../api'
 import AutoScroll from '../components/AutoScroll.vue'
 import JoinQr from '../components/JoinQr.vue'
@@ -33,6 +34,10 @@ const fmt = (n: number) => n.toLocaleString('nl-BE')
 const euros = (n: number) =>
   n.toLocaleString('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 
+// /scherm?ua shows the browser's user agent, to find out what the signage player runs.
+const showUa = useRoute().query.ua !== undefined
+const userAgent = navigator.userAgent
+
 // Tied climbers share a row, so these are the top three places.
 const PINNED = 3
 const podium = computed(() => board.value?.rows.slice(0, PINNED) ?? [])
@@ -40,7 +45,7 @@ const rest = computed(() => board.value?.rows.slice(PINNED) ?? [])
 </script>
 
 <template>
-  <main class="[--u:min(1vh,0.5625vw)] flex h-dvh flex-col gap-[calc(3*var(--u))] overflow-hidden bg-night-900 p-[calc(4*var(--u))] text-accent-50">
+  <main class="[--u:min(1vh,0.5625vw)] flex h-screen flex-col gap-[calc(3*var(--u))] overflow-hidden bg-night-900 p-[calc(4*var(--u))] text-accent-50">
     <header class="flex items-end justify-between">
       <h1 class="text-[calc(6*var(--u))] leading-none font-black tracking-tight">
         Samen naar de top van de K2 voor <span class="text-accent-500">de warmste week</span>
@@ -89,5 +94,12 @@ const rest = computed(() => board.value?.rows.slice(PINNED) ?? [])
         </ol>
       </AutoScroll>
     </template>
+    <!-- Inline styles so this stays readable even when the stylesheet doesn't apply. -->
+    <p
+      v-if="showUa"
+      style="position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px; background: #000; color: #fff; font: 16px monospace"
+    >
+      {{ userAgent }}
+    </p>
   </main>
 </template>
