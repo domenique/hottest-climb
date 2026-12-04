@@ -36,13 +36,14 @@ class ClimbService(
             LeaderboardRow(climbersAhead + 1, tied.map { it.name }, meters).also { climbersAhead += tied.size }
         }
         val paidCount = entries.count(paid = true)
+        val unpaidCount = entries.count(paid = false)
         return Leaderboard(
             rows = rows,
             grandTotal = totals.sumOf { it.meters },
             climberCount = totals.size,
             raisedEuros = paidCount * Rules.EUROS_PER_ENTRY,
-            pendingEuros = entries.count(paid = false) * Rules.EUROS_PER_ENTRY,
-            sponsorEuros = paidCount * Rules.SPONSOR_EUROS_PER_ENTRY,
+            pendingEuros = unpaidCount * Rules.EUROS_PER_ENTRY,
+            sponsorEuros = (paidCount + unpaidCount) * Rules.SPONSOR_EUROS_PER_ENTRY,
         )
     }
 

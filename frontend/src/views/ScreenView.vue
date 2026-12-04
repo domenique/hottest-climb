@@ -67,11 +67,8 @@ const rest = computed(() => board.value?.rows.slice(PINNED) ?? [])
       </div>
       <div class="border-l-2 border-night-900/25 pl-[calc(3*var(--u))]">
         <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Opgehaald</p>
-        <p class="whitespace-nowrap text-[calc(10*var(--u))] leading-none font-black tabular-nums">{{ euros(board?.raisedEuros ?? 0) }}</p>
-        <p class="mt-[calc(1*var(--u))] text-[calc(2.4*var(--u))] font-semibold">
-          <template v-if="board?.pendingEuros">+ {{ euros(board.pendingEuros) }} nog te betalen aan de bar</template>
-          <template v-else>€ 5 per beklimming</template>
-        </p>
+        <p class="whitespace-nowrap text-[calc(10*var(--u))] leading-none font-black tabular-nums">{{ euros((board?.raisedEuros ?? 0) + (board?.pendingEuros ?? 0)) }}</p>
+        <p class="mt-[calc(1*var(--u))] text-[calc(2.4*var(--u))] font-semibold">€ 5 per beklimming</p>
       </div>
       <div class="border-l-2 border-night-900/25 pl-[calc(3*var(--u))]">
         <p class="whitespace-nowrap text-[calc(2.4*var(--u))] font-semibold uppercase tracking-widest">Wallstreet</p>
