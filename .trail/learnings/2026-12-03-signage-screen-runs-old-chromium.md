@@ -27,6 +27,8 @@ Downgrading to Tailwind v3.4 was rejected: too much churn for one screen.
 - Use `bg-linear-to-*`, not the v3 name `bg-gradient-to-*`. The v3 name always emits `to right in oklab`, which Chrome 88 rejects, so the banner background vanished and its dark text disappeared on the dark page. `bg-linear-*` comes with an `@supports` fallback to plain `to right`.
 - Avoid `dvh`/`svh` units and other post-2022 CSS on the screen view. They aren't lowered, and on the player the property just disappears (that's why `h-dvh` became `h-screen`).
 - The Tailwind Vite plugin was replaced by @tailwindcss/postcss so that preset-env runs after Tailwind in a set order.
+- The player has no emoji font: emoji show as boxes. The leaderboard medals (🥇🥈🥉) became CSS badges in ScoreRow.vue. Plain Unicode symbols like ✓ are fine. The phone views (LogView) can keep their emoji.
+- Vite rewrites newer syntax for older browsers but doesn't add missing JS methods. `Array.prototype.at` (Chrome 92) broke the leaderboard whenever names were tied. In code the screen uses, avoid post-Chrome-88 APIs (`.at`, `structuredClone`, `Object.hasOwn`, `findLast`, `toSorted`).
 - `/scherm?ua` shows the player's user agent. Use it to check the real Chromium version.
 
 In the code: frontend/postcss.config.js, frontend/vite.config.ts (build.cssTarget chrome88).
